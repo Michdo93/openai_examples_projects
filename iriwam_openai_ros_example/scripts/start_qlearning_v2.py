@@ -67,14 +67,14 @@ if __name__ == '__main__':
         # env.render()
         # for each episode, we test the robot for nsteps
         for i in range(nsteps):
-            rospy.logwarn("############### Start Step=>" + str(i))
+            rospy.logdebug("############### Start Step=>" + str(i))
             # Pick an action based on the current state
             action = qlearn.chooseAction(state)
-            rospy.logwarn("Next action is:%d", action)
+            rospy.logdebug("Next action is:%d", action)
             # Execute the action in the environment and get feedback
             observation, reward, done, info = env.step(action)
 
-            rospy.logwarn(str(observation) + " " + str(reward))
+            rospy.logdebug(str(observation) + " " + str(reward))
             cumulated_reward += reward
             if highest_reward < cumulated_reward:
                 highest_reward = cumulated_reward
@@ -82,12 +82,12 @@ if __name__ == '__main__':
             nextState = ''.join(map(str, observation))
 
             # Make the algorithm learn based on the results
-            rospy.logwarn("# state we were=>" + str(state))
-            rospy.logwarn("# action that we took=>" + str(action))
-            rospy.logwarn("# reward that action gave=>" + str(reward))
-            rospy.logwarn("# episode cumulated_reward=>" +
+            rospy.logdebug("# state we were=>" + str(state))
+            rospy.logdebug("# action that we took=>" + str(action))
+            rospy.logdebug("# reward that action gave=>" + str(reward))
+            rospy.logdebug("# episode cumulated_reward=>" +
                           str(cumulated_reward))
-            rospy.logwarn(
+            rospy.logdebug(
                 "# State in which we will start next step=>" + str(nextState))
             qlearn.learn(state, action, reward, nextState)
 
@@ -98,7 +98,7 @@ if __name__ == '__main__':
                 rospy.logwarn("DONE")
                 last_time_steps = numpy.append(last_time_steps, [int(i + 1)])
                 break
-            rospy.logwarn("############### END Step=>" + str(i))
+            rospy.logdebug("############### END Step=>" + str(i))
             #raw_input("Next Step...PRESS KEY")
             # rospy.sleep(2.0)
         m, s = divmod(int(time.time() - start_time), 60)
